@@ -1,0 +1,27 @@
+/* =========================================================
+   الوضع الفاتح / الداكن — الافتراضي داكن (ألوان نفس)
+   الزرار في الهيدر بيبدّل data-theme على <html> ويحفظ الاختيار.
+   الألوان الفاتحة هنا بس: لو عايز تعدّلها غيّر المتغيرات تحت.
+   ========================================================= */
+:root[data-theme="light"]{
+  --bg:#fff7e8; --bg-deep:#f6e8cb; --surface:#fffdf7; --gold:#a35f08; --text:#3b1d0b;
+  --shadow:0 12px 30px rgb(90 45 21 / .16);
+  color-scheme:light;
+}
+:root[data-theme="light"] .btn-gold:hover{box-shadow:0 10px 24px rgb(163 95 8 / .3)}
+:root[data-theme="light"] dialog::backdrop{background:rgb(60 30 12 / .45)}
+
+/* حاجات لازم تفضل زي ما هي في الوضعين (فوق صور / خلفيات ملونة) */
+.tile{color:#fff3dc}
+.tile h3{color:#f9af1b}
+.tile small{color:rgb(255 243 220 / .8)}
+:root[data-theme="light"] .tile{border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+:root[data-theme="light"] .ph.empty img{opacity:.55}
+:root[data-theme="light"] .item:hover .ph.empty img{opacity:.8}
+:root[data-theme="light"] .art-logo img{filter:drop-shadow(0 6px 10px rgb(90 45 21 / .25))}
+:root[data-theme="light"] .art{background:radial-gradient(circle at 50% 50%,rgb(163 95 8 / .16),transparent 62%),var(--hex)}
+
+/* الكبسولة في الوضع الفاتح: زجاج كريمي */
+:root[data-theme="light"] .pill{background:color-mix(in srgb,var(--bg) 72%,transparent);border-color:rgb(90 45 21 / .16);box-shadow:0 8px 28px rgb(90 45 21 / .18)}
+:root[data-theme="light"] .site-header.scrolled .pill{box-shadow:0 12px 34px rgb(90 45 21 / .26)}
+:root[data-theme="light"] .scrim{background:rgb(60 30 12 / .4)}

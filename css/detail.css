@@ -1,0 +1,108 @@
+/* =========================================================
+   صفحة تفاصيل المنتج — على طريقة Bellissimo
+   شاشة كاملة: صورة كبيرة + معلومات + "ممكن يعجبك كمان". امسح الملف وسطره في index.html عشان ترجع للنافذة الصغيرة.
+   ========================================================= */
+dialog.pd{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow-y:auto;overscroll-behavior:contain;
+  background:var(--bg);color:var(--text);scrollbar-width:none}
+dialog.pd::-webkit-scrollbar{display:none}
+dialog.pd:focus{outline:none}
+dialog.pd::backdrop{background:var(--bg)}
+dialog.pd[open]{animation:pdin .45s var(--ease)}
+dialog.pd.closing{animation:pdout .25s ease-in forwards}
+@keyframes pdin{from{opacity:0;transform:translateY(26px)}}
+@keyframes pdout{to{opacity:0;transform:translateY(18px)}}
+
+.pd-top{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;max-width:1300px;margin:0 auto;padding:clamp(1rem,3vw,2.5rem)}
+.pdi{position:relative;overflow:hidden;height:min(82dvh,780px);border-radius:26px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 14%,var(--bg-deep)),color-mix(in srgb,var(--gold) 6%,var(--bg-deep)));
+  box-shadow:var(--shadow)}
+.pdi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pdi img[src$=".png"]{object-fit:contain;padding:8%;box-sizing:border-box}
+.pdi.empty img{inset:0;margin:auto;width:auto;height:40%;object-fit:contain;padding:0;opacity:.3}
+
+.pd-x,.pd-n{position:absolute;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;cursor:pointer;color:#fff3dc;
+  background:rgb(40 18 7 / .5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background-color .25s,transform .3s var(--ease)}
+.pd-x:hover,.pd-n:hover{background:rgb(40 18 7 / .78)}
+.pd-x svg,.pd-n svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pd-x{top:14px;inset-inline-start:14px}
+.pd-x:hover{transform:rotate(90deg)}
+.pd-n{top:50%;margin-top:-22px}
+.pd-prev{right:14px}.pd-next{left:14px}
+.pd-prev:hover{transform:translateX(3px)}.pd-next:hover{transform:translateX(-3px)}
+
+.pd-body{display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.pd-cr{font:600 .85rem var(--f-ar);color:var(--muted);letter-spacing:.04em}
+.pd-cr i{font-style:normal;margin-inline:.3rem}
+.pd-cr span{font-family:var(--f-en);letter-spacing:.12em}
+.pd-body h2{font:700 clamp(1.9rem,4vw,3rem)/1.2 var(--f-display);color:var(--text)}
+.pd-en{font:500 1rem var(--f-en);color:var(--muted);text-align:right}
+.pd-pr{margin-top:.3rem;font:700 clamp(1.6rem,3vw,2.2rem) var(--f-en);color:var(--gold)}
+.pd-pr small{font:600 .9rem var(--f-en);color:var(--muted)}
+.pd-desc{color:var(--muted);max-width:34rem}
+.pd-body h4,.pd-sim h4{font:700 .85rem var(--f-ar);letter-spacing:.06em;color:var(--muted);margin:.6rem 0 0}
+.pd-note{padding:.7rem 1rem;border:1px dashed var(--line);border-radius:14px;color:var(--text);font-weight:600;width:fit-content}
+.pd-opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.pd-opts button{height:42px;padding:0 1.1rem;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font:600 .92rem var(--f-ar);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+.pd-opts button:hover{border-color:var(--gold)}
+.pd-opts button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg-deep)}
+:root[data-theme="light"] .pd-opts button[aria-pressed="true"]{color:#fff}
+
+.pd-act{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-top:1rem}
+.pd-qty{display:flex;align-items:center;gap:.4rem;height:50px;padding:0 6px;border:1px solid var(--line);border-radius:14px;font:700 1.05rem var(--f-en);flex:none}
+.pd-qty button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:10px;background:color-mix(in srgb,var(--text) 10%,transparent);color:var(--text);font-size:1.2rem;line-height:1;cursor:pointer;transition:background-color .25s}
+.pd-qty button:hover{background:color-mix(in srgb,var(--gold) 30%,transparent)}
+.pd-qty span{min-width:26px;text-align:center}
+.pd-call{flex:1 1 200px;min-width:0;max-width:340px;height:50px;padding:0 1rem;font-size:.98rem;white-space:nowrap}
+.pd-call svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd-call b{font:700 1rem var(--f-en)}
+.pd-wa{height:46px;max-width:100%;width:fit-content}
+
+.pd-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.3rem}
+.pd-tools button{display:inline-flex;align-items:center;gap:.4rem;height:38px;padding:0 1rem;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--text);font:600 .88rem var(--f-ar);cursor:pointer;transition:border-color .25s,background-color .25s}
+.pd-tools button:hover{border-color:var(--gold)}
+.pd-tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pd-tools [data-fav][aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.pd-tools [data-fav][aria-pressed="true"] svg{fill:currentColor}
+
+.pd-inf{list-style:none;display:grid;gap:.5rem;margin:.8rem 0 0;padding:1rem 0 0;border-top:1px solid var(--line)}
+.pd-inf li{display:flex;align-items:center;gap:.6rem;color:var(--muted);font-size:.95rem}
+.pd-inf svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ممكن يعجبك كمان */
+.pd-sim{max-width:1300px;margin:0 auto;padding:1rem clamp(1rem,3vw,2.5rem) 3rem}
+.pd-sim h4{width:fit-content;margin:0 0 1rem;font:700 1.25rem var(--f-ar);letter-spacing:0;color:var(--text)}
+.pd-sim h4::after{content:"";display:block;width:40%;min-width:2rem;height:3px;margin-top:.5rem;border-radius:99px;background:var(--gold)}
+.pd-rail{display:flex;gap:var(--s2);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:.4rem .2rem 1.2rem;overscroll-behavior-x:contain}
+.pd-rail::-webkit-scrollbar{display:none}
+.pd-rail .item{flex:0 0 clamp(190px,22vw,260px);scroll-snap-align:start;opacity:1;transform:none}
+
+@media(max-width:900px){
+  .pd-top{grid-template-columns:1fr;gap:1.2rem;padding:.8rem .8rem 1rem}
+  .pdi{height:min(58dvh,520px);border-radius:22px}
+  .pd-call{max-width:none}
+  .pd-body{padding-inline:.3rem}
+  .pd-rail .item{flex-basis:46%}
+}
+@media(prefers-reduced-motion:reduce){dialog.pd[open],dialog.pd.closing{animation:none}}
+
+/* ---------- من غير كابسولات: كل العناصر هنا من غير إطار ولا خلفية مدوّرة ---------- */
+/* أسهم الصورة وزرار القفل: أيقونة بيضاء بس (زي أسهم الهيرو) */
+.pd-x,.pd-n{width:48px;height:48px;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+  filter:drop-shadow(0 1px 5px rgb(30 12 4 / .6))}
+.pd-x:hover,.pd-n:hover{background:none}
+.pd-x svg,.pd-n svg{width:28px;height:28px;stroke-width:2.2}
+/* الملاحظة */
+.pd-note{padding:0;border:0;border-radius:0}
+/* اختيار النوع: نص بخط تحته لما يتختار (زي تابات المنيو) */
+.pd-opts{gap:.3rem 1.5rem}
+.pd-opts button{height:auto;padding:.35rem 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted)}
+.pd-opts button:hover{border-color:transparent;color:var(--text)}
+.pd-opts button[aria-pressed="true"],:root[data-theme="light"] .pd-opts button[aria-pressed="true"]{background:none;border-color:var(--gold);color:var(--gold)}
+/* الكمية: − 1 + من غير صندوق */
+.pd-qty{height:50px;padding:0;border:0;border-radius:0;gap:.2rem}
+.pd-qty button{width:40px;height:40px;border-radius:0;background:none;font-size:1.7rem;transition:color .25s}
+.pd-qty button:hover{background:none;color:var(--gold)}
+.pd-qty span{min-width:30px;font-size:1.2rem}
+/* المفضلة والمشاركة */
+.pd-tools{gap:.4rem 1.6rem}
+.pd-tools button{height:auto;padding:.3rem 0;border:0;border-radius:0;background:none;transition:color .25s}
+.pd-tools button:hover{border-color:transparent;color:var(--gold)}

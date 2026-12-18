@@ -1,0 +1,177 @@
+/* =========================================================
+   كروت المنتجات — على طريقة بيليسيمو
+   صورة كبيرة شبه مربعة + الاسم + السعر + زرار "+" دايري.
+   امسح الملف ده وسطره في index.html عشان ترجع للشكل القديم.
+   ========================================================= */
+.item{
+  --card-bg:color-mix(in srgb,var(--surface) 92%,var(--gold));
+  --pic-bg:linear-gradient(160deg,color-mix(in srgb,var(--gold) 14%,var(--bg-deep)),color-mix(in srgb,var(--gold) 6%,var(--bg-deep)));
+  --add-ink:#2a1206;
+  background:var(--card-bg);border:0;border-radius:30px;
+  box-shadow:0 8px 24px rgb(30 12 4 / .28);
+}
+.item:hover{border-color:transparent;box-shadow:0 18px 38px rgb(30 12 4 / .4)}
+:root[data-theme="light"] .item{
+  --card-bg:#fffaf0;
+  --pic-bg:linear-gradient(160deg,#f6e8cb,#ecd7ae);
+  --add-ink:#fff;
+  box-shadow:0 8px 24px rgb(90 45 21 / .12);
+}
+:root[data-theme="light"] .item:hover{box-shadow:0 18px 38px rgb(90 45 21 / .22)}
+
+/* مساحة الصورة */
+.item .ph{position:relative;aspect-ratio:1/1.02;background:var(--pic-bg);border-radius:0}
+.item .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.item:hover .ph img{transform:scale(1.05)}
+/* صور الـ PNG (منتج مقصوص): تظهر كاملة بمسافات حواليها */
+.item .ph img[src$=".png"]{object-fit:contain;padding:8% 10% 6%;box-sizing:border-box}
+.item:hover .ph img[src$=".png"]{transform:scale(1.03)}
+/* مفيش صورة: اللوجو باهت في النص */
+.item .ph.empty img{inset:0;margin:auto;width:auto;height:46%;object-fit:contain;padding:0;opacity:.28}
+.item:hover .ph.empty img{opacity:.4;transform:scale(1.06)}
+
+/* النص والسعر */
+.item .body{display:flex;flex-direction:column;gap:.5rem;padding:1.1rem 1.5rem 1.4rem}
+.item h3{font:600 clamp(1.02rem,1.1vw,1.2rem)/1.35 var(--f-ar);color:var(--text)}
+.item .buy{display:flex;align-items:center;justify-content:space-between;gap:var(--s1);padding-top:.5rem}
+.item .price{font:700 clamp(1.05rem,1.2vw,1.3rem) var(--f-en);color:var(--text)}
+.item:hover .price{transform:none;color:var(--text)}
+
+/* زرار "+" الدايري */
+.item .add{position:relative;flex:none;width:52px;height:52px;border-radius:50%;color:var(--add-ink);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--gold) 78%,#fff),var(--gold));
+  box-shadow:0 6px 14px rgb(0 0 0 / .28),inset 0 1px 0 rgb(255 255 255 / .35);
+  transition:transform .3s var(--ease),box-shadow .3s}
+.item .add::before,.item .add::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:2.6px;margin:-1.3px 0 0 -10px;border-radius:2px;background:currentColor}
+.item .add::after{transform:rotate(90deg)}
+.item:hover .add{transform:scale(1.08) rotate(90deg)}
+
+.grid{gap:var(--s3)}
+
+@media(max-width:900px){
+  .item{border-radius:22px}
+  .item .ph{aspect-ratio:1/1}
+  .item .body{padding:.8rem .9rem .95rem;gap:.3rem}
+  .item h3{font-size:.92rem}
+  .item .price{font-size:.98rem}
+  .item .add{width:38px;height:38px}
+  .item .add::before,.item .add::after{width:15px;height:2.4px;margin:-1.2px 0 0 -7.5px}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:var(--s2)}
+}
+
+/* ---------- بلاطات الأقسام ---------- */
+/* مفيش صورة للقسم: خلفية بني دافية بدل الكريمي الباهت، واللوجو دهبي باهت */
+.tile .ph.empty{background:var(--hex),linear-gradient(165deg,#9a5a2c,#5a2d15)}
+:root .tile .ph.empty img{opacity:.4}
+.tile-info{padding-top:3rem;background:linear-gradient(transparent,rgb(40 18 7 / .55) 35%,rgb(40 18 7 / .94))}
+
+/* الفون: البلاطات في صف أفقي بيتسحب بالصباع */
+@media(max-width:760px){
+  .tiles{display:flex;gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;scroll-padding-inline:1rem;scrollbar-width:none;
+    margin-inline:-1rem;padding:.25rem 1rem 1rem}
+  .tiles::-webkit-scrollbar{display:none}
+  .tile{flex:0 0 72%;scroll-snap-align:center}
+  .js .tiles .tile.reveal{opacity:1;transform:none}
+  .tile:hover{transform:none}
+}
+
+/* ---------- تناسق العربي والإنجليزي في العناوين ---------- */
+.title-row .en{font:600 clamp(1.05rem,2.2vw,1.5rem) var(--f-en);letter-spacing:.16em;color:var(--muted)}
+.cat-head span{font:600 1.15rem var(--f-en);letter-spacing:.14em}
+.tile span{font-size:.9rem;font-weight:600;letter-spacing:.16em}
+
+/* ---------- المنيو: من غير زرار "+" والاسم والسعر في النص ---------- */
+.item .body{align-items:center;text-align:center}
+.item h3{text-align:center}
+.item .buy{justify-content:center;padding-top:.25rem}
+
+/* ---------- سينابون نفس: الصورة الكاملة خلفية للقسم ---------- */
+.showcase{padding:0;background:#b0805b url(../images/products/cinnabon-bg.jpg) center 60%/cover no-repeat}
+.showcase::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgb(60 28 8 / .5),transparent 38%,transparent 68%,rgb(60 28 8 / .45))}
+.showcase .sc-word,.showcase .sc-img{display:none}
+.showcase .sc-inner{min-height:min(178vw,760px);padding-block:var(--s5) var(--s4)}
+.showcase .sc-btn{margin-top:auto}
+.showcase h2,.showcase .sc-sub,.showcase .sc-kicker{text-shadow:0 2px 14px rgb(60 28 8 / .5)}
+
+/* ---------- عن نفس: نص بس من غير الصورة ---------- */
+.about-grid{grid-template-columns:1fr}
+.about-text{width:100%;max-width:46rem;margin-inline:auto;text-align:center}
+.about-text p{max-width:42rem;margin-inline:auto;line-height:1.95;text-wrap:balance;font-size:clamp(1.3rem,4.6vw,1.7rem)}
+.about-text .btn{margin-top:var(--s2)}
+.menu-dl .i{width:22px;height:22px}
+
+/* ---------- عناوين أقسام المنيو: إنجليزي بس وأكبر ---------- */
+.cat-head h3{font:700 clamp(1.7rem,3.4vw,2.4rem)/1.2 var(--f-en);letter-spacing:.14em}
+
+/* ---------- العناوين: إنجليزي بس ومتوسّطة ---------- */
+.title-row{justify-content:center;text-align:center}
+.title-row h2,.showcase h2{font-family:var(--f-en);letter-spacing:.14em;text-align:center}
+.title-row h2{font-size:clamp(1.8rem,5vw,2.75rem);font-weight:700}
+.cat-head{justify-content:center}
+.cat-head h3{text-align:center}
+
+/* ---------- أقسام نفس: سلايدر صور الأقسام (بالسحب، من غير زرار ولا نقط) ---------- */
+.showcase{background:#b0805b}
+.showcase::before{display:none}
+.sc-track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;outline:none}
+.sc-track::-webkit-scrollbar{display:none}
+.sc-track.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.scs{position:relative;flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;isolation:isolate;
+  background:#b0805b center 60%/cover no-repeat}
+.scs::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgb(60 28 8 / .5),transparent 38%,transparent 68%,rgb(60 28 8 / .45))}
+.scs .sc-inner{min-height:min(178vw,760px);padding-block:var(--s5) var(--s4);display:flex;flex-direction:column;align-items:center}
+.scs h2{margin-top:.2rem;font:700 clamp(1.7rem,7.4vw,2.75rem)/1.25 var(--f-en);letter-spacing:.12em;color:#fff3dc;text-shadow:0 2px 14px rgb(60 28 8 / .5)}
+.scs .sc-sub{color:rgb(255 243 220 / .85);font-size:var(--fs-lg);text-shadow:0 2px 14px rgb(60 28 8 / .5)}
+.scs.c-cinnabon{background-image:url(../images/products/cinnabon-bg.jpg)}
+.scs.c-tiramisu{background-image:url(../images/products/tiramisu-bg.jpg)}
+.scs.c-cakes{background-image:url(../images/products/cakes-bg.jpg)}
+.scs.c-honeycomb{background-image:url(../images/products/honeycomb-bg.jpg)}
+
+/* أسهم خفيفة على جناب سلايدر الأقسام (زي أسهم الهيرو: أيقونة بيضاء من غير خلفية) */
+.sc-ar{position:absolute;top:50%;z-index:3;display:grid;place-items:center;width:48px;height:48px;margin-top:-24px;padding:0;border:0;background:none;color:#fff;cursor:pointer;
+  filter:drop-shadow(0 1px 6px rgb(40 18 7 / .55));transition:transform .3s var(--ease)}
+.sc-ar svg{width:28px;height:28px}
+.sc-ar:hover{transform:scale(1.14)}
+.sc-l{left:6px}.sc-r{right:6px}
+@media(min-width:901px){.sc-l{left:36px}.sc-r{right:36px}.sc-ar{width:56px;height:56px;margin-top:-28px}.sc-ar svg{width:32px;height:32px}}
+
+/* ---------- هزّة خفيفة لكل العناوين: بتحصل كل ثانيتين (نص ثانية هزّ وباقي الوقت ثابت) ---------- */
+.title-row h2,.rl-head h2,.scs h2,.cat-head h3,.pd-body h2,.pd-sim h4{animation:tshake 2s ease-in-out infinite}
+@keyframes tshake{
+  0%,26%,100%{transform:none}
+  3%{transform:translateX(-2px) rotate(-.5deg)}
+  7%{transform:translateX(2px) rotate(.5deg)}
+  11%{transform:translateX(-1.6px) rotate(-.4deg)}
+  15%{transform:translateX(1.6px) rotate(.4deg)}
+  19%{transform:translateX(-1px) rotate(-.2deg)}
+  23%{transform:translateX(1px) rotate(.2deg)}
+}
+
+/* ---------- السعر: الرقم وبعده LE بمسافة وعلى نفس الخط ---------- */
+.item .price,.pd-pr{display:inline-flex;align-items:baseline;justify-content:center;gap:.32em;direction:ltr}
+.item .price small,.pd-pr small{font:600 .6em var(--f-en);letter-spacing:.08em;color:var(--muted)}
+.pd-pr{justify-content:flex-end}
+
+/* ---------- الكارت أطول: صورة أكبر وجزء أبيض (الاسم والسعر) أصغر ---------- */
+.item .ph{aspect-ratio:4/5}
+.item .body{flex:1;padding:.75rem 1rem .95rem;gap:.2rem}
+.item .buy{margin-top:auto;padding-top:.1rem}
+@media(max-width:900px){
+  .item .ph{aspect-ratio:4/5}
+  .item .body{padding:.55rem .6rem .7rem;gap:.1rem}
+  .item h3{font-size:.9rem;line-height:1.3}
+}
+
+/* ---------- أسهم سلايدر الأقسام: دايرة زجاجية بسهم صغير، وتبقى دهبي مع الهوفر ---------- */
+.sc-ar{width:44px;height:44px;margin-top:-22px;border:1px solid rgb(255 243 220 / .4);border-radius:50%;
+  background:rgb(40 18 7 / .3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);filter:none;
+  box-shadow:0 6px 18px rgb(30 12 4 / .25);
+  transition:transform .3s var(--ease),background-color .25s,border-color .25s,color .25s}
+.sc-ar svg{width:20px;height:20px;stroke:currentColor}
+.sc-ar:hover{transform:scale(1.08);background:#f9af1b;border-color:#f9af1b;color:#2a1206}
+.sc-ar:active{transform:scale(.94)}
+@media(min-width:901px){.sc-ar{width:54px;height:54px;margin-top:-27px}.sc-ar svg{width:24px;height:24px}}

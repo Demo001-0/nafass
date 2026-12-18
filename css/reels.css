@@ -1,0 +1,21 @@
+/* =========================================================
+   كاروسيل الريلز المنحني — منقول من بيليسيمو (الحركة كلها في js/reels.js)
+   امسح الملف ده و js/reels.js و <section id="reels"> عشان يتشال.
+   ========================================================= */
+.reels{padding:clamp(28px,4vw,64px) 0;overflow:hidden}
+.rl-head{text-align:center;padding:0 5vw;margin:0 0 clamp(18px,2.6vw,34px)}
+.rl-head h2{margin:0 0 6px;text-align:center;font:700 var(--fs-2xl)/1.25 var(--f-display);color:var(--gold)}
+.rl-head i{display:block;width:56px;height:3px;margin:14px auto 0;border-radius:99px;background:var(--gold)}
+.rl-vp{position:relative;direction:ltr;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;height:420px}
+.rl-vp.drag{cursor:grabbing}
+.rl-track{position:absolute;inset:0}
+.rl{position:absolute;left:0;top:0;margin:0;height:100%;background:transparent;cursor:inherit;will-change:transform,clip-path;-webkit-tap-highlight-color:transparent}
+.rl video{position:absolute;left:0;width:100%;object-fit:cover;display:block;pointer-events:none;background:var(--bg-deep);transform:translateZ(0);backface-visibility:hidden}
+.rl i{position:absolute;left:0;top:0;z-index:2;width:var(--pi,30px);height:var(--pi,30px);border-radius:50%;background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.35);pointer-events:none}
+.rl i::before{content:"";margin-inline-start:2px;border-style:solid;border-width:calc(var(--pi,30px)/6) 0 calc(var(--pi,30px)/6) calc(var(--pi,30px)*.27);border-color:transparent transparent transparent #fff}
+.rl-lb{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:rgba(20,12,8,.86);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.rl-lb.on{opacity:1;pointer-events:auto}
+.rl-lb video{max-width:min(92vw,460px);max-height:86vh;border-radius:22px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6);scale:.92;transition:scale .4s cubic-bezier(.2,1.2,.3,1)}
+.rl-lb.on video{scale:1}
+.rl-x{position:absolute;top:max(16px,env(safe-area-inset-top));inset-inline-end:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#251710;font-size:1.3rem;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.rl-lb,.rl-lb video{transition:none}}
