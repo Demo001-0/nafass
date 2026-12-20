@@ -76,24 +76,20 @@ const CATEGORIES = [
    featured : true عشان يظهر في "مختارات نفس" */
 const PRODUCTS = [
   // سينابون
-  { cat: "cinnabon", ar: "سينابون كلاسيك",       en: "Classic Cinnabon",      price: 80,  img: "images/products/cinnabon-card.jpg", desc: "", note: "", featured: true },
-  { cat: "cinnabon", ar: "سينابون مع صوص إضافي", en: "Extra Sauce Cinnabon",  price: 105, img: "images/products/cinnabon-extra-sauce-card.jpg", desc: "", note: "" },
-  { cat: "cinnabon", ar: "قطعة واحدة كلاسيك",    en: "Single Piece, Classic", price: 90,  img: "images/products/cinnabon-card.jpg", desc: "", note: "" },
-  { cat: "cinnabon", ar: "قطعة واحدة بالصوص",    en: "Single Piece + Sauce",  price: 110, img: "images/products/cinnabon-card.jpg", desc: "", note: "" },
-  { cat: "cinnabon", ar: "بوكس 6 قطع كبير",      en: "6 Large Box",           price: 450, img: "images/products/cinnabon-box6-card.jpg", desc: "", note: "" },
-  { cat: "cinnabon", ar: "بوكس ميديم 15 قطعة",   en: "15 Medium Box",         price: 400, img: "images/products/cinnabon-box15-card.jpg", desc: "", note: "" },
-  { cat: "cinnabon", ar: "بوكس ميني 10 قطع",     en: "10 Mini Box",           price: 200, img: "images/products/cinnabon-box10-card.jpg", desc: "", note: "" },
+  { cat: "cinnabon", ar: "بوكس 6 قطع كبير",        en: "6 Large Box",                price: 450, img: "images/products/cinnabon-box6-card.jpg", desc: "", note: "" },
+  { cat: "cinnabon", ar: "بوكس ميني 25 قطعة",      en: "25 Mini Box",                price: 400, img: "images/products/cinnabon-box15-card.jpg", desc: "", note: "" },
+  { cat: "cinnabon", ar: "بوكس ميني 10 قطع",       en: "10 Mini Box",                price: 200, img: "images/products/cinnabon-box10-card.jpg", desc: "", note: "" },
+  { cat: "cinnabon", ar: "قطعة واحدة كلاسيك",      en: "Single Piece, Classic",      price: 90,  img: "images/products/cinnabon-card.jpg", desc: "", note: "", featured: true },
+  { cat: "cinnabon", ar: "قطعة واحدة اكسترا صوص",  en: "Single Piece + Extra Sauce", price: 110, img: "images/products/cinnabon-extra-sauce-card.jpg", desc: "", note: "" },
   // تيراميسو
   { cat: "tiramisu", ar: "تيراميسو كبير", en: "Tiramisu Large", price: 300, img: "images/products/tiramisu-large-card-v2.jpg", desc: "", note: "", featured: true },
   { cat: "tiramisu", ar: "تيراميسو صغير", en: "Tiramisu Small", price: 260, img: "images/products/tiramisu-small-card.jpg", desc: "", note: "" },
   // كيك
-  { cat: "cakes", ar: "كوكيز كيك",   en: "Cookies Cake",  price: 460, img: "images/products/cookies-cake-card.jpg", desc: "", note: "", featured: true },
+  { cat: "cakes", ar: "كوكيز كيك",   en: "Cookies Cake",  price: 450, img: "images/products/cookies-cake-card.jpg", desc: "", note: "", featured: true },
   { cat: "cakes", ar: "سينابون كيك", en: "Cinnabon Cake", price: 350, img: "images/products/cinnabon-cake-card.jpg", desc: "", note: "" },
   // خلية نحل
-  { cat: "honeycomb", ar: "خلية نحل كبير",            en: "Honeycomb Large",                  price: 290, img: "images/products/honeycomb-coconut-card.jpg", desc: "", note: "", featured: true },
-  { cat: "honeycomb", ar: "خلية نحل صغير",            en: "Honeycomb Small",                  price: 175, img: "images/products/honeycomb-small-card.jpg", desc: "", note: "" },
-  { cat: "honeycomb", ar: "خلية كلاسيك كبير",         en: "Classic Honeycomb Large",          price: 350, img: "images/products/honeycomb-classic-sesame-card.jpg", desc: "", note: "بالسمسم أو جوز الهند" },
-  { cat: "honeycomb", ar: "خلية كلاسيك صغير",         en: "Classic Honeycomb Small",          price: 200, img: "images/products/honeycomb-small-card.jpg", desc: "", note: "بالسمسم أو حبة البركة أو جوز الهند" },
-  { cat: "honeycomb", ar: "خلية كلاسيك كبير بالقرفة", en: "Classic Cinnamon Honeycomb Large", price: 380, img: "images/products/honeycomb-cinnamon-large-card.jpg", desc: "", note: "" },
-  { cat: "honeycomb", ar: "خلية كلاسيك صغير بالقرفة", en: "Classic Cinnamon Honeycomb Small", price: 200, img: "images/products/honeycomb-cinnamon-small-card.jpg", desc: "", note: "" }
+  { cat: "honeycomb", ar: "خلية نحل كلاسيك كبيرة",  en: "Classic Honeycomb Large",  price: 350, img: "images/products/honeycomb-classic-sesame-card.jpg", desc: "", note: "بالسمسم أو جوز الهند أو حبة البركة أو ميكس", featured: true },
+  { cat: "honeycomb", ar: "خلية نحل كلاسيك صغيرة",  en: "Classic Honeycomb Small",  price: 200, img: "images/products/honeycomb-small-card.jpg", desc: "", note: "بالسمسم أو جوز الهند أو حبة البركة أو ميكس" },
+  { cat: "honeycomb", ar: "خلية نحل كبيرة بالقرفة", en: "Cinnamon Honeycomb Large", price: 380, img: "images/products/honeycomb-cinnamon-large-card.jpg", desc: "", note: "" },
+  { cat: "honeycomb", ar: "خلية نحل صغيرة بالقرفة", en: "Cinnamon Honeycomb Small", price: 200, img: "images/products/honeycomb-cinnamon-small-card.jpg", desc: "", note: "" }
 ];
