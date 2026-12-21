@@ -88,9 +88,7 @@ if (SITE.facebook)  links.push(`<a class="btn btn-line" href="${esc(SITE.faceboo
 const info = [SITE.address, SITE.hours].filter(Boolean).map((t) => `<p class="muted">${esc(t)}</p>`).join("");
 $("#contactLinks").innerHTML = links.join("") + info;
 
-$$("[data-call]").forEach((a) => (a.href = "tel:" + SITE.phoneTel));
 $$("[data-menu-pdf]").forEach((a) => (SITE.menuPdf ? (a.href = SITE.menuPdf) : (a.hidden = true)));
-$$("[data-phone]").forEach((b) => (b.textContent = SITE.phoneDisplay));
 $("#year").textContent = new Date().getFullYear();
 
 /* ---------- الهيدر والقائمة ---------- */
@@ -164,15 +162,14 @@ function renderPD(i) {
       ${opts.length > 1 ? `<h4>اختار النوع</h4><div class="pd-opts" role="group">${opts.map((o, k) => `<button type="button" data-opt="${esc(o)}" aria-pressed="${k === 0}">${esc(o)}</button>`).join("")}</div>` : opts.length ? `<p class="pd-note">${esc(opts[0])}</p>` : ""}
       <div class="pd-act">
         <div class="pd-qty"><button type="button" data-q="-1" aria-label="إنقاص">−</button><span id="pd-q">1</span><button type="button" data-q="1" aria-label="زيادة">+</button></div>
-        <a class="btn btn-gold pd-call" data-call href="#">${IC.phone}<span>اطلب بالتليفون</span><b id="pd-tot"></b></a>
+        <a class="btn btn-gold pd-call" href="${esc(SITE.instagram)}" target="_blank" rel="noopener"><span>اطلب على إنستجرام</span><b id="pd-tot"></b></a>
       </div>
       ${SITE.whatsapp ? `<a class="btn btn-line pd-wa" id="pd-wa" target="_blank" rel="noopener" href="#">اطلب واتساب</a>` : ""}
       <div class="pd-tools"><button type="button" data-fav aria-pressed="${FAV.has(p.en)}">${IC.heart}<span>المفضلة</span></button><button type="button" data-share>${IC.share}<span>مشاركة</span></button></div>
-      <ul class="pd-inf"><li>${IC.truck}<span>توصيل لحد باب البيت</span></li><li>${IC.phone}<span>الطلب بيتأكد بالتليفون</span></li></ul>
+      <ul class="pd-inf"><li>${IC.truck}<span>توصيل لحد باب البيت</span></li></ul>
     </div>
   </div>
   ${sim.length ? `<div class="pd-sim"><h4>ممكن يعجبك كمان</h4><div class="pd-rail">${sim.map((j, n) => card(PRODUCTS[j], j, n).replace('class="item reveal', 'class="item reveal in')).join("")}</div></div>` : ""}`;
-  modal.querySelectorAll("[data-call]").forEach((a) => (a.href = "tel:" + SITE.phoneTel));
   syncPD(); modal.scrollTop = 0;
   try { history.replaceState(null, "", "#p=" + i); } catch (e) {}
 }

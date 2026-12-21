@@ -4,10 +4,8 @@
 
 /* بيانات عامة. اللي تسيبه فاضي ("") مش بيظهر في الموقع */
 const SITE = {
-  phoneDisplay: "0111 850 0337",
-  phoneTel: "+201118500337",
-  currency: "LE",
-  whatsapp: "",   // رقم بالكود الدولي بدون +، مثال: "201118500337"
+  currency: "EGP",
+  whatsapp: "",   // رقم بالكود الدولي بدون +، من غير مسافات
   instagram: "https://www.instagram.com/n_afas204",  // رابط الصفحة
   facebook: "",   // رابط الصفحة
   address: "",    // العنوان
@@ -79,14 +77,14 @@ const PRODUCTS = [
   { cat: "cinnabon", ar: "بوكس 6 قطع كبير",        en: "6 Large Box",                price: 450, img: "images/products/cinnabon-box6-card.jpg", desc: "", note: "" },
   { cat: "cinnabon", ar: "بوكس ميني 25 قطعة",      en: "25 Mini Box",                price: 400, img: "images/products/cinnabon-box15-card.jpg", desc: "", note: "" },
   { cat: "cinnabon", ar: "بوكس ميني 10 قطع",       en: "10 Mini Box",                price: 200, img: "images/products/cinnabon-box10-card.jpg", desc: "", note: "" },
-  { cat: "cinnabon", ar: "قطعة واحدة كلاسيك",      en: "Single Piece, Classic",      price: 90,  img: "images/products/cinnabon-card.jpg", desc: "", note: "", featured: true },
-  { cat: "cinnabon", ar: "قطعة واحدة اكسترا صوص",  en: "Single Piece + Extra Sauce", price: 110, img: "images/products/cinnabon-extra-sauce-card.jpg", desc: "", note: "" },
+  { cat: "cinnabon", ar: "قطعة واحدة كلاسيك",      en: "Single Piece, Classic",      price: 90,  img: "images/products/cinnabon-classic-card.jpg", desc: "", note: "", featured: true },
+  { cat: "cinnabon", ar: "قطعة واحدة اكسترا صوص",  en: "Single Piece + Extra Sauce", price: 110, img: "images/products/cinnabon-sauce-card.jpg", desc: "", note: "" },
   // تيراميسو
-  { cat: "tiramisu", ar: "تيراميسو كبير", en: "Tiramisu Large", price: 300, img: "images/products/tiramisu-large-card-v2.jpg", desc: "", note: "", featured: true },
-  { cat: "tiramisu", ar: "تيراميسو صغير", en: "Tiramisu Small", price: 260, img: "images/products/tiramisu-small-card.jpg", desc: "", note: "" },
+  { cat: "tiramisu", ar: "تيراميسو كبير", en: "Tiramisu Large", price: 300, img: "images/products/tiramisu-big-card.jpg", desc: "", note: "", featured: true },
+  { cat: "tiramisu", ar: "تيراميسو صغير", en: "Tiramisu Small", price: 260, img: "images/products/tiramisu-mini-card.jpg", desc: "", note: "" },
   // كيك
-  { cat: "cakes", ar: "كوكيز كيك",   en: "Cookies Cake",  price: 450, img: "images/products/cookies-cake-card.jpg", desc: "", note: "", featured: true },
-  { cat: "cakes", ar: "سينابون كيك", en: "Cinnabon Cake", price: 350, img: "images/products/cinnabon-cake-card.jpg", desc: "", note: "" },
+  { cat: "cakes", ar: "كوكيز كيك",   en: "Cookies Cake",  price: 450, img: "images/products/cookies-cake-heart-card.jpg", desc: "", note: "", featured: true },
+  { cat: "cakes", ar: "سينابون كيك", en: "Cinnabon Cake", price: 350, img: "images/products/cinnabon-bundt-card.jpg", desc: "", note: "" },
   // خلية نحل
   { cat: "honeycomb", ar: "خلية نحل كلاسيك كبيرة",  en: "Classic Honeycomb Large",  price: 350, img: "images/products/honeycomb-classic-sesame-card.jpg", desc: "", note: "بالسمسم أو جوز الهند أو حبة البركة أو ميكس", featured: true },
   { cat: "honeycomb", ar: "خلية نحل كلاسيك صغيرة",  en: "Classic Honeycomb Small",  price: 200, img: "images/products/honeycomb-small-card.jpg", desc: "", note: "بالسمسم أو جوز الهند أو حبة البركة أو ميكس" },

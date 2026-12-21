@@ -175,3 +175,14 @@
 .sc-ar:hover{transform:scale(1.08);background:#f9af1b;border-color:#f9af1b;color:#2a1206}
 .sc-ar:active{transform:scale(.94)}
 @media(min-width:901px){.sc-ar{width:54px;height:54px;margin-top:-27px}.sc-ar svg{width:24px;height:24px}}
+
+/* ---------- الفون: منتج واحد في الصف ---------- */
+@media(max-width:600px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+  .grid .item .body{padding:.75rem 1rem .95rem;gap:.2rem}
+  .grid .item h3{font-size:1.1rem}
+  .grid .item .price{font-size:1.15rem}
+}
+
+/* ---------- EGP بنفس حجم السعر ونفس شكله وعلى نفس الخط ---------- */
+.item .price small,.pd .pd-pr small{font:inherit;line-height:inherit;letter-spacing:normal;color:inherit;margin:0;vertical-align:baseline}
